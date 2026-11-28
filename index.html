@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore — Checkout</title>
+<meta name="description" content="Checkout de demonstração com validação de cartão, máscaras e envio via webhook.">
+<meta name="theme-color" content="#007bff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TechStore — Checkout">
+<meta property="og:description" content="Checkout de demonstração com validação de cartão, máscaras e envio via webhook.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>TechStore 🚀</h1>
+
+  <div class="product">
+    <span>Headphone Pro<small>R$ 299,00</small></span>
+    <button class="btn btn-sm" data-name="Headphone Pro" data-price="299.00">Comprar</button>
+  </div>
+  <div class="product">
+    <span>Smartwatch X<small>R$ 450,00</small></span>
+    <button class="btn btn-sm" data-name="Smartwatch X" data-price="450.00">Comprar</button>
+  </div>
+
+  <div id="paymentModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2 id="modalTitle">Pagamento</h2>
+        <button type="button" class="close" id="closeBtn" aria-label="Fechar">&times;</button>
+      </div>
+      <p class="item-name" id="item-name"></p>
+
+      <form id="creditForm" novalidate>
+        <div class="form-group">
+          <label for="cardName">Nome no cartão</label>
+          <input type="text" id="cardName" placeholder="JOÃO SILVA" autocomplete="cc-name" required>
+          <p class="err" id="errName">Informe o nome como está impresso no cartão.</p>
+        </div>
+        <div class="form-group">
+          <label for="cardNumber">Número do cartão</label>
+          <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000"
+                 inputmode="numeric" autocomplete="cc-number" maxlength="19" required>
+          <p class="err" id="errNumber">Número de cartão inválido.</p>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label for="expiry">Validade</label>
+            <input type="text" id="expiry" placeholder="MM/AA" inputmode="numeric"
+                   autocomplete="cc-exp" maxlength="5" required>
+            <p class="err" id="errExpiry">Validade inválida.</p>
+          </div>
+          <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input type="text" id="cvv" placeholder="123" inputmode="numeric"
+                   autocomplete="cc-csc" maxlength="4" required>
+            <p class="err" id="errCvv">CVV inválido.</p>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-block" id="payBtn">Pagar agora</button>
+      </form>
+
+      <p class="success-msg" id="successMsg" role="status" aria-live="polite">
+        Pagamento enviado com sucesso!
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
